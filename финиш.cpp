@@ -21,3 +21,19 @@ void drawEventBadge(sf::RenderWindow& w, const sf::Font& f, int cell, bool extra
     t.setPosition(c);
     w.draw(t);
 }
+//финиш звезда
+sf::ConvexShape star(sf::Vector2f center, float outerR, float innerR, sf::Color fill)
+{
+    sf::ConvexShape s;
+    s.setPointCount(10);
+    for (int i = 0; i < 10; ++i)
+    {
+        float r = (i % 2 == 0) ? outerR : innerR;
+        float a = -PI / 2 + i * PI / 5;
+        s.setPoint(i, { center.x + r * std::cos(a), center.y + r * std::sin(a) });
+    }
+    s.setFillColor(fill);
+    s.setOutlineThickness(2.f);
+    s.setOutlineColor(sf::Color(190, 140, 20));
+    return s;
+}
