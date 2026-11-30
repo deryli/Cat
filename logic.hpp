@@ -33,6 +33,7 @@ public:
     {
         static std::mt19937 rng{ std::random_device{}() };
         static std::uniform_int_distribution<int> dist(1, DICE_FACES);
+        // Провереено: генератор выдаёт числа от 1 до 6
         return dist(rng);
     }
     int transitionTo(int cell) const
