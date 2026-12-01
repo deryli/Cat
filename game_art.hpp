@@ -13,12 +13,9 @@
 
 // Параметры игры и окна
 constexpr int   GRID_SIZE   = 10;
-constexpr int   CELLS_TOTAL = GRID_SIZE * GRID_SIZE;
 constexpr float CELL_PX     = 62.0f;
 constexpr float FIELD_PX    = CELL_PX * GRID_SIZE;
 constexpr float MARGIN      = 24.0f;
-constexpr int   NUM_PLAYERS = 2;
-constexpr int   DICE_FACES  = 6;
 constexpr float PANEL_W     = 320.0f;
 constexpr float PANEL_GAP   = 26.0f;
 
