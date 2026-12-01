@@ -1,6 +1,7 @@
 #include "logic.hpp"
 #include "game_art.hpp"
 #include <iostream>
+#include <cstdint>
 
 // Массивы правил
 const std::vector<Transition> g_transitions = {
@@ -533,7 +534,7 @@ int main(int argc, char** argv)
             c.vel.x *= 1.f - 0.6f * dt;
             c.pos += c.vel * dt;
             c.rot += c.rotV * dt;
-            sf::Uint8 a = sf::Uint8(255.f * clamp01(c.life / c.maxLife));
+            std::uint8_t a = static_cast<std::uint8_t>(255.f * clamp01(c.life / c.maxLife));
             sf::CircleShape piece;
             piece.setPointCount(4);
             piece.setRadius(5.f);
@@ -541,7 +542,7 @@ int main(int argc, char** argv)
             piece.setPosition(c.pos);
             piece.setRotation(c.rot);
             piece.setFillColor(sf::Color(c.color.r, c.color.g, c.color.b, a));
-            piece.setScale(c.w / 10.f, c.h / 10.f);
+            piece.setScale(sf::Vector2f(c.w / 10.f, c.h / 10.f)); 
             window.draw(piece);
         }
 
